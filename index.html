@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <label for="amount">Enter amount:</label>
+  <input id="amount" type="number" placeholder="0.00">
+
+  <div>
+    <h1>Initial currency</h1>
+    <label for="from-currency-choice">Select Currency:</label>
+    <input list="from-currencies" id="from-currency-choice" placeholder="Type to search...">
+    <datalist id="from-currencies"></datalist>
+  </div>
+
+  <div>
+    <h1>Target Currency</h1>
+    <label for="to-currency-choice">Select Currency:</label>
+    <input list="to-currencies" id="to-currency-choice" placeholder="Type to search...">
+    <datalist id="to-currencies"></datalist>
+  </div>
+
+  <div>
+    <h1>Answer</h1>
+    <span id="out"></span>
+  </div>
+
+  <button id="myButton" type="button">Calculate</button>
+
+  <script>
+    // 1. Get references to BOTH datalists using their new unique IDs
+    const fromDatalist = document.getElementById('from-currencies');
+    const toDatalist = document.getElementById('to-currencies');
+    
+    // 2. Fetch the list of world currencies once
+    const globalCurrencies = Intl.supportedValuesOf('currency');
+
+    // 3. Loop and inject into BOTH lists simultaneously
+    globalCurrencies.forEach(currency => {
+      // Create option for 'From' list
+      const optionFrom = document.createElement('option');
+      optionFrom.value = currency;
+      fromDatalist.appendChild(optionFrom);
+
+      // Create option for 'To' list
+      const optionTo = document.createElement('option');
+      optionTo.value = currency;
+      toDatalist.appendChild(optionTo);
+    });
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
